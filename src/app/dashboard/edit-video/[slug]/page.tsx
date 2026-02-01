@@ -353,10 +353,10 @@ export default function EditVideo() {
                     </div>
                   </ImgUpload>
                 </div>
-                <h1 className="text-reds flex items-center gap-2 mt-2">
+                {/* <h1 className="text-reds flex items-center gap-2 mt-2">
                   <Icon width={18} name="alertRed" />
                   Image resolution should be minimum 1080x528 px{" "}
-                </h1>
+                </h1> */}
               </div>
             </div>
           </div>

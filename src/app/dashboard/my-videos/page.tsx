@@ -119,11 +119,11 @@ export default function MyVideos() {
       const res = await togglePromoted(id).unwrap();
       if (res?.status) {
         refetch();
-        const message = res?.data?.is_promoted
-          ? "Promotion Added"
-          : "Promotion Removed";
-        toast.success(message, {
-          description: res?.message,
+        const { is_promoted } = res.data || {};
+        toast.success(is_promoted ? "Promotion Added" : "Promotion Removed", {
+          description: is_promoted
+            ? "This item is now featured in promotions"
+            : "This item is no longer featured in promotions",
           position: "bottom-right",
         });
       }
@@ -157,6 +157,12 @@ export default function MyVideos() {
     setIsDetails({});
     from.reset();
     refetch();
+  };
+
+  const closePromoteModal = () => {
+    setIsPromated(!isPromated);
+    setPaymentCount(1);
+    from.reset();
   };
 
   return (
@@ -340,6 +346,7 @@ export default function MyVideos() {
                                     onClick={() => {
                                       handleTogglePromoted(item.id);
                                       setIsDetails(item);
+
                                       if (item.type === "link") {
                                         setPrice(
                                           data?.uploading_youTube_link || 0,
@@ -431,8 +438,8 @@ export default function MyVideos() {
         setIsOpen={setIsPromated}
       >
         <ModalHeading
-          onClose={() => setIsPromated(!isPromated)}
-          title={isPay ? "Pay to MyTSV" : "Promotion failed"}
+          onClose={() => closePromoteModal()}
+          title="Promotion failed"
         />
         <FavIcon
           name="rocket"
@@ -466,7 +473,8 @@ export default function MyVideos() {
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-3">
               <Button
-                onClick={() => setIsPromated(!isPromated)}
+                onClick={() => closePromoteModal()}
+                type="button"
                 className="bg-[#F0F0F0] hover:bg-[#F0F0F0] text-black w-full rounded-full h-11"
               >
                 Cancel
