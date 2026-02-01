@@ -20,20 +20,22 @@ export async function generateMetadata() {
     next: { revalidate: 72 * 60 * 60 },
   });
   const { data } = await res.json();
+  const metadataBase = new URL(process.env.NEXT_PUBLIC_APP_URL as string);
   return {
+    metadataBase,
     title: data?.title,
     description: data?.description,
     keywords: data?.tags.join(", "),
     alternates: {
       canonical: process.env.NEXT_PUBLIC_APP_URL,
     },
-     openGraph: {
+    openGraph: {
       images: [
         {
           url: "/mytsv2.png",
           width: 800,
           height: 600,
-          alt: "mytsv Next Experience",  
+          alt: "mytsv Next Experience",
         },
       ],
       type: "website",
@@ -44,17 +46,18 @@ export async function generateMetadata() {
     },
 
     twitter: {
-      card: "summary_large_image", 
-      site: "@mytsvplatform",  
+      card: "summary_large_image",
+      site: "@mytsvplatform",
       title: data?.title,
       description: data?.description,
       image: "/mytsv2.png",
     },
 
     // You can also include other social media links here, if needed:
-    links: data?.links.map((link:any) => ({
-      [link.key]: link.value,
-    })) || [],
+    links:
+      data?.links.map((link: any) => ({
+        [link.key]: link.value,
+      })) || [],
   };
 }
 

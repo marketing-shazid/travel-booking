@@ -2,8 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-
-  // ✔ Prevent browser from using old cached chunks
   generateEtags: false,
 
   // ✔ Faster Dev Refresh + avoids stale dev chunks
@@ -28,9 +26,9 @@ const nextConfig: NextConfig = {
   },
 
   // ✔ Remove console logs in production
-  // compiler: {
-  //   removeConsole: process.env.NODE_ENV === "production",
-  // },
+  compiler: {
+    removeConsole: process.env.NODE_ENV === "production",
+  },
 
   // ✔ Force updated JS chunks (prevents ChunkLoadError)
   async headers() {
