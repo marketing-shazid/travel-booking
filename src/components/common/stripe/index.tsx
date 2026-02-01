@@ -190,7 +190,7 @@ const StripePaymentWrapper: React.FC<StripePaymentWrapperProps> = ({
     };
 
     initializePayment();
-  }, [storePayment, amount, reason, user_id]);
+  }, [storePayment, amount, reason, user_id, promoted_until, video_id]);
 
   if (!paymentInfo?.client_secret) return <p>Loading payment...</p>;
 
