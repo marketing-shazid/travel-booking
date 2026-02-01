@@ -318,7 +318,7 @@ export default function YoutubeLink({ type, setIsUpload, price }: any) {
             label="Tags"
             name="tags"
             stylelabel="bg-white"
-            className="bg-white min-h-25"
+            className="bg-white min-h-25 rounded-xl"
           />
           {/* Description Textarea */}
         </div>

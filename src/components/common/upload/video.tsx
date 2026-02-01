@@ -374,7 +374,7 @@ export default function UploadVideo({ type, price, setIsUpload }: any) {
             label="Tags"
             name="tags"
             stylelabel="bg-white"
-            className="bg-white rounded-2xl min-h-25"
+            className="bg-white rounded-xl min-h-25"
           />
         </div>
         {isLoading ? (
