@@ -159,7 +159,10 @@ const StripePaymentWrapper: React.FC<StripePaymentWrapperProps> = ({
     process.env.NEXT_PUBLIC_STRIPE_CLIENT_KEY as string,
   );
 
-  console.log(paymentInfo);
+  console.log({
+    promoted_until,
+    video_id,
+  });
 
   // STEP 1: Create PaymentIntent on mount
   useEffect(() => {

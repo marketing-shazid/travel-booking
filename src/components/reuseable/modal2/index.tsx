@@ -18,6 +18,7 @@ interface ModalProps {
   titleStyle?: string;
   mainStyle?: string;
   title?: string;
+  style?: string;
 }
 
 export default function Modal2({
@@ -28,6 +29,7 @@ export default function Modal2({
   titleStyle,
   title,
   mainStyle,
+  style,
 }: ModalProps) {
   return (
     <Dialog open={open} onOpenChange={setIsOpen}>
@@ -36,9 +38,11 @@ export default function Modal2({
         showCloseButton={false}
         onPointerDownOutside={(e) => e.preventDefault()}
         onInteractOutside={(e) => e.preventDefault()}
-        className={clsx(
-          `sm:max-w-md p-0 gap-0 bg-background rounded-2xl overflow-y-auto  max-h-[95vh] h-fit scrollbar-hide border-none`,
-          className
+        overlyStyle={`${style} transition-opacity duration-200`}
+        className={cn(
+          "sm:max-w-md p-0 gap-0 bg-background rounded-2xl overflow-y-auto  max-h-[95vh] h-fit scrollbar-hide border-none",
+          className,
+          style,
         )}
       >
         <DialogHeader className="hidden">

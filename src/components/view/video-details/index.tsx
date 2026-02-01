@@ -50,7 +50,6 @@ const useScrollToTop = () => {
 };
 
 export default function VideoDetails({ slug }: any) {
-  const path = usePathname();
   const router = useRouter();
   const [isSign, setIsSign] = useState(false);
   const [storeLikeDisLike] = useStoreLikeDisLikeMutation();

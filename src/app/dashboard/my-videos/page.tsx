@@ -26,11 +26,7 @@ import {
 import { ImgBox } from "@/components/common/admin/reuseable";
 import SkeletonCount from "@/components/reuseable/skeleton-item/count";
 import { TableNoItem } from "@/components/common/admin/reuseable/table-no-item";
-import { useDebounce } from "use-debounce";
-import FavIcon from "@/icon/admin/favIcon";
-import { getDateAfterMonths, modifyPayloadBulk } from "@/lib";
-import Icon from "@/icon";
-import Link from "next/link";
+import { getDateAfterMonths, modifyPayloadBulk, reasonType } from "@/lib";
 import { paymentDuration, videoFilterItem } from "@/dummy-data";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Switch } from "@/components/ui/switch";
@@ -39,9 +35,20 @@ import { InputMoneyDuration } from "@/components/reuseable/from-money-time";
 import { FieldValues, useForm } from "react-hook-form";
 import Form from "@/components/reuseable/from";
 import { useGetPriceQuery } from "@/redux/api/admin/pricingApi";
+import Modal2 from "@/components/reuseable/modal2";
+import ModalHeading from "@/components/reuseable/modal-heading";
+import { useDebounce } from "use-debounce";
+import FavIcon from "@/icon/admin/favIcon";
+import Link from "next/link";
+import Icon from "@/icon";
+import StripePaymentWrapper from "@/components/common/stripe";
 
 export default function MyVideos() {
   const { confirm } = useConfirmation();
+  const [paymentCount, setPaymentCount] = useState(1);
+  const [price, setPrice] = useState(0);
+  const [isdetails, setIsDetails] = useState<any>({});
+  const [paymentInfo, setPaymentInfo] = useState<any>({});
   const [isSearch, setIsSearch] = useState("");
   const [activeFilter, setActiveFilter] = useState<string>("");
   const [value] = useDebounce(isSearch, 1000);
@@ -49,8 +56,8 @@ export default function MyVideos() {
   const [isCheck, setIsCheck] = useState(false);
   const [isPage, setIsPage] = useState<number>();
   const [isPromated, setIsPromated] = useState(false);
-  const [paymentCount, setPaymentCount] = useState(1);
   const [isPay, setIsPay] = useState(false);
+
   const query: Record<string, any> = {
     page: isPage,
     ...(value && { search: value }),
@@ -66,9 +73,6 @@ export default function MyVideos() {
   const [singleDelete] = useSingleDeleteMutation();
   const [togglePromoted] = useLazyTogglePromotedQuery();
   const { data } = useGetPriceQuery({});
-
-  console.log(data?.uploading_video);
-  console.log(data?.uploading_youTube_link);
 
   //  == handleSelect ==
   const handleSelect = (id: string, checked: boolean) => {
@@ -98,7 +102,6 @@ export default function MyVideos() {
     setSelectedVideoIds([]);
   };
 
-  // /SingleVideoDelete
   const SingleVideoDelete = async (id: string) => {
     const con = await confirm({
       title: "Are you sure to delete this video ?",
@@ -110,6 +113,7 @@ export default function MyVideos() {
     }
   };
 
+  //  ================= promotion =============
   const handleTogglePromoted = async (id: string) => {
     try {
       const res = await togglePromoted(id).unwrap();
@@ -130,7 +134,6 @@ export default function MyVideos() {
     }
   };
 
-  //  payment form
   const from = useForm({
     defaultValues: {
       video_id: "",
@@ -139,7 +142,21 @@ export default function MyVideos() {
   });
 
   const handleSubmit = async (values: FieldValues) => {
-    console.log(values);
+    setPaymentInfo({
+      video_id: isdetails.id,
+      promoted_until: values.promoted_until,
+    });
+    setIsPay(true);
+  };
+
+  // payment success
+  const handlePaymentSuccess = () => {
+    setIsPay(false);
+    setIsPromated(false);
+    setPaymentInfo({});
+    setIsDetails({});
+    from.reset();
+    refetch();
   };
 
   return (
@@ -320,9 +337,17 @@ export default function MyVideos() {
                                   <Switch
                                     className="cursor-pointer data-[state=checked]:bg-[#535353]"
                                     checked={!!item.is_promoted}
-                                    onClick={() =>
-                                      handleTogglePromoted(item.id)
-                                    }
+                                    onClick={() => {
+                                      handleTogglePromoted(item.id);
+                                      setIsDetails(item);
+                                      if (item.type === "link") {
+                                        setPrice(
+                                          data?.uploading_youTube_link || 0,
+                                        );
+                                      } else if (item.type === "video") {
+                                        setPrice(data?.uploading_video || 0);
+                                      }
+                                    }}
                                   />
                                 </li>
                               </ul>
@@ -389,7 +414,7 @@ export default function MyVideos() {
           </li>
         </ul>
       )}
-      {/* modal upload */}
+      {/* ========== video upload ========== */}
       <Modal
         open={isUpload}
         setIsOpen={setIsUpload}
@@ -399,12 +424,16 @@ export default function MyVideos() {
       >
         <TabList setIsUpload={setIsUpload} />
       </Modal>
-      {/*   is promoted Modal */}
-      <Modal
+      {/*  ========= promoted video modal ========= */}
+      <Modal2
+        style={`${isPay ? "!opacity-0" : ""}`}
         open={isPromated}
         setIsOpen={setIsPromated}
-        title={isPay ? "Pay to MyTSV" : "Promotion failed"}
       >
+        <ModalHeading
+          onClose={() => setIsPromated(!isPromated)}
+          title={isPay ? "Pay to MyTSV" : "Promotion failed"}
+        />
         <FavIcon
           name="rocket"
           color="#EF4444"
@@ -432,11 +461,14 @@ export default function MyVideos() {
                 }}
               />
               <div className="border w-full text-lg font-bold text-center py-1  flex items-center justify-center rounded-full">
-                $100
+                ${price * paymentCount}
               </div>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-3">
-              <Button className="bg-[#F0F0F0] hover:bg-[#F0F0F0] text-black w-full rounded-full h-11">
+              <Button
+                onClick={() => setIsPromated(!isPromated)}
+                className="bg-[#F0F0F0] hover:bg-[#F0F0F0] text-black w-full rounded-full h-11"
+              >
                 Cancel
               </Button>
               <Button
@@ -447,23 +479,23 @@ export default function MyVideos() {
               </Button>
             </div>
           </Form>
-          {/* <div>
-            <div>
-              <InputMoneyDuration
-                items={paymentDuration}
-                name="promoted_until"
-                placeholder="Select Duration"
-                matching={true}
-                className="py-4"
-                itemStyle="py-2"
-                onChangeCount={(count) => {
-                  setPaymentCount(count);
-                }}
-              />
-            </div>
-            <div></div>
-          </div> */}
         </div>
+      </Modal2>
+      {/* ============ stripe payment on the website ========= */}
+      <Modal
+        title="Pay to MyTSV"
+        open={isPay}
+        setIsOpen={setIsPay}
+        titleStyle="text-center"
+      >
+        {price && (
+          <StripePaymentWrapper
+            amount={price * paymentCount}
+            reason={reasonType.promoting_video}
+            onSuccess={handlePaymentSuccess}
+            {...paymentInfo}
+          />
+        )}
       </Modal>
     </div>
   );
