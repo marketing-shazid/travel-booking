@@ -127,9 +127,11 @@ export async function middleware(request: NextRequest) {
     }
   }
 
+
   if (isAuth) {
     return NextResponse.redirect(new URL("/", request.url));
   }
+  
 
   if (role === "USER") {
     if (isAdmin) {
