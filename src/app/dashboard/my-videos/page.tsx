@@ -26,7 +26,12 @@ import {
 import { ImgBox } from "@/components/common/admin/reuseable";
 import SkeletonCount from "@/components/reuseable/skeleton-item/count";
 import { TableNoItem } from "@/components/common/admin/reuseable/table-no-item";
-import { getDateAfterMonths, modifyPayloadBulk, reasonType } from "@/lib";
+import {
+  getDateAfterMonths,
+  isPromotedTime,
+  modifyPayloadBulk,
+  reasonType,
+} from "@/lib";
 import { paymentDuration, videoFilterItem } from "@/dummy-data";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Switch } from "@/components/ui/switch";
@@ -256,11 +261,24 @@ export default function MyVideos() {
                             className="w-[150px] h-[95px] rounded-md"
                           />
 
-                          {!!item.is_promoted && (
-                            <div className="absolute top-1 right-1  bg-reds/80 size-8 grid place-items-center rounded-full">
-                              <FavIcon name="rocket" className="size-4 mr-1" />
-                            </div>
-                          )}
+                          {!!item.is_promoted &&
+                            isPromotedTime(item.promoted_until) && (
+                              <div className="absolute top-1 right-1  bg-reds/80 size-8 grid place-items-center rounded-full">
+                                <FavIcon
+                                  name="rocket"
+                                  className="size-4 mr-1"
+                                />
+                              </div>
+                            )}
+                          {!!item.is_promoted == false &&
+                            isPromotedTime(item.promoted_until) && (
+                              <div className="absolute top-1 right-1  bg-reds/80 size-8 grid place-items-center rounded-full">
+                                <FavIcon
+                                  name="not_promoted"
+                                  className="size-[22px] mr-1"
+                                />
+                              </div>
+                            )}
                         </div>
                         <div className="flex-1">
                           <div className="font-semibold block break-all whitespace-normal text-blacks text-lg !line-clamp-2 lg:truncate">
@@ -477,7 +495,7 @@ export default function MyVideos() {
                 type="button"
                 className="bg-[#F0F0F0] hover:bg-[#F0F0F0] text-black w-full rounded-full h-11"
               >
-                Cancel
+                Close
               </Button>
               <Button
                 variant="primary"

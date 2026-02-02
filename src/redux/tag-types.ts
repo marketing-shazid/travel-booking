@@ -7,7 +7,7 @@ export enum tagTypes {
   videoDetails = "videoDetails",
   blogs = "blogs",
   singleBlog = "singleBlog",
-  allBlogComment=" allBlogComment",
+  allBlogComment = " allBlogComment",
   profile = "profile",
   userDashboard = "userDashboard",
   userAnalytics = "userAnalytics",
@@ -22,7 +22,7 @@ export enum tagTypes {
   allReplay = "getReplay",
   getlikeVideo = "getlikeVideo",
   watchHistory = "watchHistory",
-  channelLanDetails="channelLanDetails",
+  channelLanDetails = "channelLanDetails",
 
   // admin start ---------
   getChannels = "getChannels",
@@ -42,7 +42,8 @@ export enum tagTypes {
   reportAdmin = " reportAdmin",
   reportDetailsAdmin = "reportDetailsAdmin",
   appealAdmin = "appealAdmin",
-  notifications="notifications"
+  notifications = "notifications",
+  businessVerification = "businessVerification",
 }
 
 export const tagTypesList = [
@@ -86,5 +87,6 @@ export const tagTypesList = [
   tagTypes.appealAdmin,
   tagTypes.channelLanDetails,
   tagTypes.notifications,
-  tagTypes.allBlogComment
+  tagTypes.allBlogComment,
+  tagTypes.businessVerification,
 ];

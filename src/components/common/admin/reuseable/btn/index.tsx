@@ -30,6 +30,18 @@ export function Deletebtn({ onClick,className }: BtnProps) {
     </button>
   );
 }
+// Deletebtn
+export function Varifybtn({ onClick,className }: BtnProps) {
+  return (
+    <button
+      onClick={onClick}
+      type="submit"
+      className={cn(`size-[37px] grid place-items-center  bg-[#00AE26]/10 rounded-lg cursor-pointer`,className)}
+    >
+      <FavIcon name="varify_icon" />
+    </button>
+  );
+}
 
 
 // Editbtn

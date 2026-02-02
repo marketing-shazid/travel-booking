@@ -60,6 +60,31 @@ export const contactSchema = ForgotSchema.extend({
   subject: z.string().nonempty("Subject is required"),
   message: z.string().nonempty("Message is required"),
 });
+// varify channel
+export const varifyChSchema = z.object({
+  business_email: z
+    .string()
+    .nonempty("Email is required")
+    .refine((val) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val), {
+      message: "Invalid email address",
+    }),
+  business_phone: z
+    .string()
+    .nonempty("Phone is required")
+    .refine(
+      (val) => {
+        return /^(\+?[1-9]{1,4}[\s\-]?)?(\(?\d{1,4}\)?[\s\-]?)?[\d\s\-]{7,15}$/.test(
+          val,
+        );
+      },
+      {
+        message: "Invalid phone number format",
+      },
+    ),
+  business_banner: z
+    .any()
+    .refine((file) => file instanceof File, { message: "Banner is required" }),
+});
 // loginSchema
 export const loginSchema = ForgotSchema.extend({
   password: z

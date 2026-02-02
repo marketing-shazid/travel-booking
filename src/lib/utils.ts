@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 import { twMerge } from "tailwind-merge";
 import Cookies from "js-cookie";
 import { authKey } from "./constants";
-import * as cheerio from 'cheerio';
+import * as cheerio from "cheerio";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -56,15 +56,24 @@ export function IsToken() {
   return Cookies.get(authKey);
 }
 
-export const getDateAfterMonths = (months:any) => {
+export const getDateAfterMonths = (months: any) => {
   const date = new Date();
-  date.setMonth(date.getMonth() + months); 
+  date.setMonth(date.getMonth() + months);
   return formatDate(date, "YYYY-MM-DD");
 };
-
 
 export function PlanText(content: string): string {
   const $ = cheerio.load(content);
   const plainText = $("body").text();
-  return plainText?.slice(0,500);
+  return plainText?.slice(0, 500);
+}
+
+export function isPromotedTime(lastDate: any): boolean {
+  const currentDate = new Date();
+  const compareDate = new Date(lastDate);
+
+  currentDate.setHours(0, 0, 0, 0);
+  compareDate.setHours(0, 0, 0, 0);
+
+  return currentDate <= compareDate;
 }

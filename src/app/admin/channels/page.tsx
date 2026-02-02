@@ -9,7 +9,7 @@ import {
 } from "@/redux/api/admin/channelApi";
 import { Pagination } from "@/components/reuseable/pagination";
 import Avatars from "@/components/reuseable/avater";
-import { TableCell, TableRow } from "@/components/ui";
+import { Button, TableCell, TableRow } from "@/components/ui";
 import useConfirmation from "@/context/delete-modal";
 import {
   CustomTable,
@@ -58,10 +58,18 @@ export default function Channels() {
         title="Channels"
         subTitle="You can see & manage all the channels of MyTSV from here."
       />
-      <SearchBox
-        placeholder="Search Channels"
-        onSearch={(text) => setIsSearch(text)}
-      />
+      <div className="flex items-center justify-between">
+        <SearchBox
+          placeholder="Search Channels"
+          onSearch={(text) => setIsSearch(text)}
+        />
+        <Link href="/admin/channels/channel-verification">
+          {" "}
+          <Button size="lg" variant="primary" className="rounded-full">
+            Channel Verification
+          </Button>
+        </Link>
+      </div>
 
       <div>
         <CustomTable headers={headers}>
