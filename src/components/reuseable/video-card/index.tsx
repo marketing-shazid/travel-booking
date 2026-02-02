@@ -21,7 +21,7 @@ export function VideoCard({ item, className, imgStyle }: any) {
     type,
     link,
     user_id,
-    slug
+    slug,
   } = item || {};
 
   const handleVideoHover = (id: string) => {
@@ -46,7 +46,7 @@ export function VideoCard({ item, className, imgStyle }: any) {
             alt={title || "logo"}
             className={cn(
               "w-full h-[220px] group-hover:opacity-0 transition-all duration-300",
-              imgStyle
+              imgStyle,
             )}
           >
             {!!is_promoted && <PromatedText />}
@@ -90,12 +90,20 @@ export function VideoCard({ item, className, imgStyle }: any) {
               }}
               tabIndex={0}
             >
-              <Avatars
-                className="size-13"
-                alt={title}
-                src={user?.avatar}
-                fallback={user?.channel_name}
-              />
+              <div className="relative">
+                <Avatars
+                  className="size-13"
+                  alt={title}
+                  src={user?.avatar}
+                  fallback={user?.channel_name}
+                />
+                {user?.is_verified && (
+                  <FavIcon
+                    name="varify_badge"
+                    className="size-5 absolute top-0 left-0"
+                  />
+                )}
+              </div>
             </div>
             <ul className="[&>li]:text-blacks">
               <li className="text-lg font-semibold line-clamp-2">{title}</li>
@@ -153,7 +161,7 @@ export function VideoCard2({ item, className }: any) {
             src={thumbnail || "/blur.png"}
             alt={title || "logo"}
             className={cn(
-              "w-full h-[220px] group-hover:opacity-0 transition-all duration-300"
+              "w-full h-[220px] group-hover:opacity-0 transition-all duration-300",
             )}
           >
             {!!is_promoted && <PromatedText />}
@@ -194,12 +202,20 @@ export function VideoCard2({ item, className }: any) {
             !!is_suspend && "border-reds"
           } border-r border-l border-b rounded-b-md p-2`}
         >
-          <Avatars
-            className="size-13"
-            alt={title}
-            src={user?.avatar}
-            fallback={user?.channel_name}
-          />
+          <div className="relative">
+            <Avatars
+              className="size-13"
+              alt={title}
+              src={user?.avatar}
+              fallback={user?.channel_name}
+            />
+            {user?.is_verified && (
+              <FavIcon
+                name="varify_badge"
+                className="size-5 absolute top-0 left-0"
+              />
+            )}
+          </div>
           <ul className="[&>li]:text-blacks">
             <li className="text-lg font-semibold line-clamp-2">{title}</li>
             <li>{user?.channel_name}</li>
@@ -263,7 +279,7 @@ export function AdminVideoCard({ item, className, imgStyle }: any) {
           alt={title || "logo"}
           className={cn(
             "w-full h-[220px] group-hover:opacity-0 transition-all duration-300",
-            imgStyle
+            imgStyle,
           )}
         >
           {!!is_promoted && <PromatedText />}

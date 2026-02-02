@@ -1,13 +1,11 @@
 import VideoDetails from "@/components/view/video-details";
-import { authKey, PlanText } from "@/lib";
+import { PlanText } from "@/lib";
 import { SlugParams } from "@/types";
-import { cookies } from "next/headers";
+import Script from "next/script";
 
 export async function generateMetadata({ params }: SlugParams): Promise<any> {
   const { slug } = await params;
-  const tokon = (await cookies()).get(authKey)?.value;
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/videos/${slug}`, {
-    headers: { Authorization: `Bearer ${tokon}` },
     cache: "no-cache",
   });
   const data = await res.json();
@@ -21,7 +19,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<any> {
     tags,
   } = data?.data || {};
   const description = PlanText(content);
- 
+
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL;
   const url = `${baseUrl}/video/${slug}`;
 
@@ -61,5 +59,67 @@ export async function generateMetadata({ params }: SlugParams): Promise<any> {
 
 export default async function VideoSingle({ params }: SlugParams) {
   const { slug } = await params;
-  return <VideoDetails slug={slug} />;
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/videos/${slug}`, {
+    cache: "no-cache",
+  });
+  const data = await res.json();
+
+  const {
+    title,
+    description,
+    thumbnail,
+    created_at,
+    city,
+    states,
+    link,
+    video,
+    type,
+    user,
+    views,
+  } = data?.data;
+
+  const videoUrl = type === "link" ? link : video;
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: title,
+    description: PlanText(description),
+    thumbnailUrl: thumbnail,
+    uploadDate: created_at,
+    contentUrl: videoUrl,
+    embedUrl: videoUrl,
+    interactionStatistic: {
+      "@type": "InteractionCounter",
+      interactionType: "https://schema.org/WatchAction",
+      userInteractionCount: views,
+    },
+    author: {
+      "@type": "Person",
+      name: user?.channel_name || user?.name,
+    },
+    locationCreated:
+      city && states
+        ? {
+            "@type": "Place",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: city,
+              addressRegion: states,
+              addressCountry: "US",
+            },
+          }
+        : undefined,
+  };
+
+  return (
+    <>
+      <Script
+        id="video-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <VideoDetails slug={slug} />
+    </>
+  );
 }
