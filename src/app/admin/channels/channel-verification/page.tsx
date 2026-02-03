@@ -100,15 +100,16 @@ export default function ChannelVerification() {
     } catch (err: any) {}
   };
 
-  useEffect(() => {
-    if (isAccept == false) {
-      resetAccept();
-    }
-  }, [isAccept]);
   const resetAccept = () => {
     reset();
     setIsAccept(false);
   };
+
+  useEffect(() => {
+    if (isAccept == false) {
+      resetAccept();
+    }
+  }, [isAccept, resetAccept]);
 
   return (
     <div>
