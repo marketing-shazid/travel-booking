@@ -90,24 +90,21 @@ export function VideoCard({ item, className, imgStyle }: any) {
               }}
               tabIndex={0}
             >
-              <div className="relative">
-                <Avatars
-                  className="size-13"
-                  alt={title}
-                  src={user?.avatar}
-                  fallback={user?.channel_name}
-                />
-                {user?.is_verified && (
-                  <FavIcon
-                    name="varify_badge"
-                    className="size-5 absolute top-0 left-0"
-                  />
-                )}
-              </div>
+              <Avatars
+                className="size-13"
+                alt={title}
+                src={user?.avatar}
+                fallback={user?.channel_name}
+              />
             </div>
             <ul className="[&>li]:text-blacks">
               <li className="text-lg font-semibold line-clamp-2">{title}</li>
-              <li>{user?.channel_name}</li>
+              <li className="flex items-center space-x-2">
+                {user?.channel_name}
+                {user?.is_verified && (
+                  <FavIcon name="varify_badge" className="size-4 ml-1" />
+                )}
+              </li>
               <li className="text-grays flex space-x-2 items-center">
                 {/* <span className="text-sm">{views_count_formated} views</span> */}
                 <span className="flex items-center text-sm">
@@ -202,23 +199,21 @@ export function VideoCard2({ item, className }: any) {
             !!is_suspend && "border-reds"
           } border-r border-l border-b rounded-b-md p-2`}
         >
-          <div className="relative">
-            <Avatars
-              className="size-13"
-              alt={title}
-              src={user?.avatar}
-              fallback={user?.channel_name}
-            />
-            {user?.is_verified && (
-              <FavIcon
-                name="varify_badge"
-                className="size-5 absolute top-0 left-0"
-              />
-            )}
-          </div>
+          <Avatars
+            className="size-13"
+            alt={title}
+            src={user?.avatar}
+            fallback={user?.channel_name}
+          />
+
           <ul className="[&>li]:text-blacks">
             <li className="text-lg font-semibold line-clamp-2">{title}</li>
-            <li>{user?.channel_name}</li>
+            <li className="flex items-center space-x-2">
+              {user?.channel_name}
+              {user?.is_verified && (
+                <FavIcon name="varify_badge" className="size-4 ml-1" />
+              )}
+            </li>
             <li className="*:text-grays  flex space-x-2 items-center">
               <span className="text-sm">{views_count_formated} views</span>
               <span className="flex items-center text-sm">

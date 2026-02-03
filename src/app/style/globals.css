@@ -240,22 +240,22 @@
 }
 
 .ql-editor img {
-  max-width: 100%; 
-  max-height: 400px; 
-  object-fit: contain; 
-  margin: 0 auto; 
-  border-radius:5px;
+  max-width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 5px;
 }
 
 .ql-editor iframe {
-  display: block;            
-  margin-left: auto;        
-  margin-right: auto;        
-  width:800px;              
-  max-width: 800px;         
-  height:540px;             
-  max-height: 400px;         
-  object-fit: contain;       
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 800px;
+  max-width: 800px;
+  height: 540px;
+  max-height: 400px;
+  object-fit: contain;
 }
 
 .home {
