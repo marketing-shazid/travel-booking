@@ -3,12 +3,17 @@ import { PlanText } from "@/lib";
 import { SlugParams } from "@/types";
 import Script from "next/script";
 
-export async function generateMetadata({ params }: SlugParams): Promise<any> {
-  const { slug } = await params;
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/videos/${slug}`, {
+const fetchSingleVideo = async (id: string) => {
+  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/videos/${id}`, {
     cache: "no-cache",
   });
   const data = await res.json();
+  return data?.data || {};
+};
+
+export async function generateMetadata({ params }: SlugParams): Promise<any> {
+  const { slug } = await params;
+  const responseData = await fetchSingleVideo(slug);
   const {
     title,
     description: content,
@@ -17,7 +22,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<any> {
     type,
     link,
     tags,
-  } = data?.data || {};
+  } = responseData || {};
   const description = PlanText(content);
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL;
@@ -59,10 +64,7 @@ export async function generateMetadata({ params }: SlugParams): Promise<any> {
 
 export default async function VideoSingle({ params }: SlugParams) {
   const { slug } = await params;
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/videos/${slug}`, {
-    cache: "no-cache",
-  });
-  const data = await res.json();
+  const responseData = await fetchSingleVideo(slug);
 
   const {
     title,
@@ -76,7 +78,7 @@ export default async function VideoSingle({ params }: SlugParams) {
     type,
     user,
     views,
-  } = data?.data;
+  } = responseData || {};
 
   const videoUrl = type === "link" ? link : video;
 
